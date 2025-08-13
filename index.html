@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Capítulo</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #fff0f3;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: left;
+    animation: fadeIn 1s ease;
+  }
+  .message {
+    margin: 20px 0;
+    padding: 12px 15px;
+    background: #ffe5ed;
+    border-radius: 15px;
+  }
+  .final-message {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d6336c;
+  }
+  button {
+    background-color: #ff85a2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #d6336c;
+  }
+  .hidden {
+    display: none;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Passo 1 -->
+  <div id="step1" class="message">
+    Oii Meli 😄<br>
+    Lembra do nosso primeiro encontro? No começo, achei que seria algo casual, só aquele momento… mas no final, tudo que eu queria era que ele nunca acabasse.<br>
+    Minhas primeiras impressões de você foram: uma pessoa extremamente inteligente e simpática, que é quase impossível não se apaixonar 💓
+    <br><button onclick="nextStep(1)">Próximo</button>
+  </div>
+
+  <!-- Passo 2 -->
+  <div id="step2" class="message hidden">
+    No nosso segundo encontro, tentei parecer mais confiante, mas confesso que estava ainda mais nervoso que no primeiro 😅<br>
+    Afinal, você topou sair comigo de novo… Fiquei na dúvida se você gostaria de flores, então até pesquisei um lugar onde pudéssemos ter um tempo de qualidade e eu pudesse te dar uma rosa tão linda quanto você 🌹<br>
+    Tivemos ótimas conversas naquele dia, mas no final do encontro… confesso que achei que seria nosso último, mais por insegurança minha mesmo.<br>
+    Mas, de forma surpreendente, tudo terminou com aquele beijo apaixonante seu 💋
+    <br><button onclick="nextStep(2)">Próximo</button>
+  </div>
+
+  <!-- Passo 3 -->
+  <div id="step3" class="message hidden">
+    No terceiro encontro, tudo já parecia muito melhor 😊<br>
+    O nervosismo tinha diminuído, nossas conversas ficaram mais íntimas, e minha admiração por você só aumentava 💖<br>
+    Todos os encontros que vieram depois foram só melhorando ainda mais.
+    <br><button onclick="nextStep(3)">Próximo</button>
+  </div>
+
+  <!-- Passo 4 -->
+  <div id="step4" class="message hidden">
+    Eu sei que você tem suas inseguranças, e eu respeito totalmente isso 💛<br>
+    Quero que saiba que estou aqui por você, e meu objetivo é te fazer feliz. Mesmo com meus defeitos, jamais faria algo que pudesse te magoar.<br>
+    Eu também tenho minhas inseguranças e incertezas, mas se tem uma coisa da qual eu tenho certeza hoje, é que eu gosto muito de você e adoraria ter você como minha namorada 💖
+    <br><button onclick="nextStep(4)">Próximo</button>
+  </div>
+
+  <!-- Passo 5 -->
+  <div id="step5" class="message hidden">
+    A palavra ‘maker’ em inglês significa ‘fazer, criar e construir’ 😄<br>
+    E você trabalha justamente criando e transformando ideias em realidade.<br>
+    Então pensei… nada mais bonito e justo do que a gente ser makers do nosso próprio namoro, construindo juntos momentos, risadas e histórias que sejam só nossas 💖<br>
+    Quer ser minha namorada? 🌹
+    <br>
+    <button onclick="finalMessage()">Sim! 💕</button>
+    <button onclick="finalMessage()">Claro que sim! 🌟</button>
+  </div>
+
+  <!-- Passo 6 -->
+  <div id="final" class="message hidden final-message">
+    Então é oficial 💖<br>
+    Nosso próximo capítulo começa agora, cheio de risadas, momentos especiais e histórias só nossas 😍<br>
+    Mal posso esperar para viver tudo isso contigo, Meli 💛
+  </div>
+</div>
+
+<script>
+  function nextStep(current) {
+    document.getElementById(`step${current}`).classList.add('hidden');
+    document.getElementById(`step${current+1}`).classList.remove('hidden');
+  }
+  function finalMessage() {
+    document.getElementById('step5').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
